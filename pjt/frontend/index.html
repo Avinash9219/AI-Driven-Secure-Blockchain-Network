@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Driven Secure Blockchain Network</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="logo">
+          <span class="logo-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
+          <span class="logo-text">AI SecureChain</span>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-section="dashboard">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-section="transactions">
+            <i class="fa-solid fa-link"></i>
+            <span>Transactions</span>
+          </button>
+          <button class="nav-item" data-section="alerts">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Threat Alerts</span>
+          </button>
+          <button class="nav-item" data-section="privacy">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Privacy</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="badge">Placement Ready</div>
+          <p class="sidebar-caption">
+            AI + Blockchain lab project focused on secure transactions, anomaly
+            detection, and privacy.
+          </p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>AI-Driven Secure Blockchain Network</h1>
+            <p class="subtitle">
+              Real-time threat detection and privacy-preserving blockchain
+              analytics.
+            </p>
+          </div>
+          <div class="topbar-right">
+            <div class="role-switch">
+              <span class="role-label">View as</span>
+              <select id="role-select">
+                <option value="analyst" selected>Security analyst</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <button class="btn ghost btn-icon admin-only" id="btn-architecture">
+              <i class="fa-solid fa-diagram-project"></i>
+            </button>
+            <button class="btn ghost btn-icon admin-only" id="btn-export">
+              <i class="fa-solid fa-file-export"></i>
+            </button>
+            <div class="posture-chip" id="posture-chip">
+              <span class="dot posture-dot"></span>
+              <span>Security posture: Baseline</span>
+            </div>
+            <div class="topbar-status" id="health-badge">
+              <span class="dot dot-ok"></span>
+              <span>Backend: Checking...</span>
+            </div>
+          </div>
+        </header>
+
+        <section id="dashboard" class="section active">
+          <div class="grid">
+            <div class="card metric">
+              <h3>Chain Length</h3>
+              <p class="metric-value" id="metric-chain-length">-</p>
+              <p class="metric-caption">Total blocks in the secure ledger.</p>
+            </div>
+            <div class="card metric">
+              <h3>Chain Integrity</h3>
+              <p class="metric-value" id="metric-chain-valid">-</p>
+              <p class="metric-caption">
+                Real-time verification of blockchain consistency.
+              </p>
+            </div>
+            <div class="card metric">
+              <h3>Last Threat Score</h3>
+              <p class="metric-value" id="metric-threat-score">-</p>
+              <p class="metric-caption">
+                AI anomaly score for the most recent transaction.
+              </p>
+            </div>
+          </div>
+
+          <div class="layout-two-column">
+            <div class="card">
+              <div class="card-header">
+                <h3>Blockchain View</h3>
+                <button class="btn ghost" id="refresh-chain">
+                  <i class="fa-solid fa-rotate-right"></i>
+                  Refresh
+                </button>
+              </div>
+              <div class="chain-visual" id="chain-visual"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Security Trend (Last 10)</h3>
+              </div>
+              <div id="trend-chart" class="trend-chart"></div>
+              <p id="analyst-summary" class="analyst-summary">
+                No transactions yet. AI is waiting for traffic to profile.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="transactions" class="section">
+          <div class="layout-two-column">
+            <div class="card">
+              <div class="card-header">
+                <h3>Simulate Secure Transaction</h3>
+              </div>
+              <div class="scenario-toolbar">
+                <span class="scenario-label">Quick scenarios:</span>
+                <button class="chip" data-scenario="normal">
+                  <i class="fa-solid fa-circle-dot"></i>
+                  Normal traffic
+                </button>
+                <button class="chip" data-scenario="spike">
+                  <i class="fa-solid fa-arrow-trend-up"></i>
+                  Suspicious spike
+                </button>
+                <button class="chip" data-scenario="latency">
+                  <i class="fa-solid fa-wave-square"></i>
+                  High latency
+                </button>
+              </div>
+              <form id="tx-form" class="form">
+                <div class="field">
+                  <label>Sender ID</label>
+                  <input
+                    type="text"
+                    name="sender"
+                    placeholder="e.g. node-frontend"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label>Receiver ID</label>
+                  <input
+                    type="text"
+                    name="receiver"
+                    placeholder="e.g. api-gateway"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label>Amount</label>
+                  <input
+                    type="number"
+                    name="amount"
+                    step="0.01"
+                    placeholder="e.g. 42.5"
+                    required
+                  />
+                </div>
+                <div class="field-inline">
+                  <div class="field">
+                    <label>Network Latency (ms)</label>
+                    <input
+                      type="number"
+                      name="latency_ms"
+                      value="50"
+                      min="0"
+                    />
+                  </div>
+                  <div class="field">
+                    <label>Risk Score (0-1)</label>
+                    <input
+                      type="number"
+                      name="risk_score"
+                      value="0.5"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                    />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Sensitive Payload</label>
+                  <textarea
+                    name="payload"
+                    rows="3"
+                    placeholder="Describe the sensitive operation being recorded on-chain."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn primary">
+                  <i class="fa-solid fa-link"></i>
+                  Submit Transaction
+                </button>
+                <p class="form-caption">
+                  Data is encrypted client-side, analyzed by the AI engine, and
+                  committed to the blockchain for tamper-evident logging.
+                </p>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Latest Transaction Analysis</h3>
+              </div>
+              <div id="tx-result" class="tx-result empty">
+                <p>No transaction analyzed yet.</p>
+              </div>
+            </div>
+
+            <div class="card admin-only" id="policy-card">
+              <div class="card-header">
+                <h3>AI Policy Controls</h3>
+              </div>
+              <div class="policy-grid">
+                <div class="field">
+                  <label>Threat threshold</label>
+                  <input
+                    type="range"
+                    id="threshold-slider"
+                    min="0.3"
+                    max="0.9"
+                    step="0.05"
+                    value="0.6"
+                  />
+                  <div class="policy-caption">
+                    Current:
+                    <span id="threshold-value">0.60</span>
+                  </div>
+                </div>
+              </div>
+              <p class="form-caption">
+                Tune how aggressive the AI engine is when escalating anomalies
+                into threats (only affects visual analysis layer).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="alerts" class="section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Threat Timeline</h3>
+            </div>
+            <div class="alerts-filters">
+              <button class="chip chip-small chip-active" data-alert-filter="all">
+                All
+              </button>
+              <button class="chip chip-small" data-alert-filter="threats">
+                Only threats
+              </button>
+              <button class="chip chip-small" data-alert-filter="normal">
+                Only normal
+              </button>
+            </div>
+            <div id="alerts-list" class="alerts-list empty">
+              <p>AI will surface anomalies here as you submit transactions.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Node Activity Log</h3>
+            </div>
+            <div id="activity-log" class="activity-log empty">
+              <p>No activity yet. Submit a scenario from the Transactions tab.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="privacy" class="section">
+          <div class="layout-two-column">
+            <div class="card">
+              <div class="card-header">
+                <h3>Encrypted Payloads</h3>
+              </div>
+              <div id="encrypted-samples" class="encrypted-samples empty">
+                <p>
+                  When you submit a transaction, the sensitive payload is stored
+                  as encrypted ciphertext on-chain.
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Explain the Architecture</h3>
+              </div>
+              <ul class="architecture-list">
+                <li>
+                  <strong>AI Layer</strong> — Isolation Forest model performs
+                  unsupervised threat detection on transaction metadata.
+                </li>
+                <li>
+                  <strong>Blockchain Layer</strong> — Python-based blockchain
+                  structure ensures integrity and immutability of logs.
+                </li>
+                <li>
+                  <strong>Privacy Layer</strong> — Symmetric encryption protects
+                  payloads while still allowing anomaly analytics on metadata.
+                </li>
+                <li>
+                  <strong>Frontend Layer</strong> — Modern, responsive dashboard
+                  that demonstrates security posture for interviews and demos.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="architecture-modal" class="modal">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3>System Architecture</h3>
+          <button class="btn ghost btn-icon" id="close-architecture">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="architecture-diagram">
+            <div class="arch-node arch-front">
+              <h4>Frontend UI</h4>
+              <p>React-style single page dashboard (HTML/CSS/JS).</p>
+            </div>
+            <div class="arch-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+            <div class="arch-node arch-api">
+              <h4>API Gateway</h4>
+              <p>FastAPI service exposing REST endpoints.</p>
+            </div>
+            <div class="arch-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+            <div class="arch-node arch-ai">
+              <h4>AI + Blockchain Core</h4>
+              <p>
+                Threat scoring engine + Python blockchain ledger with encrypted
+                payloads.
+              </p>
+            </div>
+          </div>
+          <ul class="architecture-list modal-arch-list">
+            <li>
+              <strong>Analyst view</strong> focuses on threat trends, alerts, and
+              per-block investigation.
+            </li>
+            <li>
+              <strong>Admin view</strong> exposes AI policy controls and export
+              tools for audit and compliance.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
